@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-brand-white: #F8F8F6;
+  --color-brand-black: #111111;
+  --color-brand-primary: #111111;
+  --color-brand-gray: #D9D9D6;
+  --color-brand-orange: #FF6A1A;
+  --color-brand-muted: #1C1C1C;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #F8F8F6;
+  --foreground: #111111;
+  --card: #F8F8F6;
+  --card-foreground: #111111;
+  --popover: #F8F8F6;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #F8F8F6;
+  --secondary: #D9D9D6;
+  --secondary-foreground: #111111;
+  --muted: #D9D9D6;
+  --muted-foreground: #1C1C1C;
+  --accent: #FF6A1A;
+  --accent-foreground: #F8F8F6;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #D9D9D6;
+  --input: #D9D9D6;
+  --ring: #111111;
+  --radius: 0rem;
+  --sidebar: #F8F8F6;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #F8F8F6;
+  --sidebar-accent: #D9D9D6;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #D9D9D6;
+  --sidebar-ring: #111111;
+}
+
+/* Smooth scroll for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: #111111;
+  color: #F8F8F6;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F8F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9D9D6;
+  transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6A1A;
+}
+
+/* Image loading transition */
+img {
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+img.loading {
+  filter: blur(10px);
+  opacity: 0.6;
+}
+
+img.loaded {
+  filter: blur(0);
+  opacity: 1;
+}
+
+/* Animated text shimmer for headings */
+@keyframes text-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
